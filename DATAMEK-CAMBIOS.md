@@ -1,0 +1,23 @@
+# DATAMEK Remoto — cambios respecto de RustDesk
+
+**DATAMEK Remoto** es una versión de [RustDesk](https://github.com/rustdesk/rustdesk) con la marca de
+DATAMEK y su servidor propio, preconfigurada para el soporte técnico de DATAMEK a sus clientes.
+
+- **Licencia:** AGPL-3.0, igual que RustDesk (ver `LICENCE`). Este repositorio es público para cumplirla:
+  contiene el código **exacto** de cada versión que DATAMEK entrega.
+- **Basado en:** RustDesk **1.5.3** (etiqueta `1.5.3`, commit `95cca3f`).
+- **Copyright original:** © Purslane Tech Pte. Ltd. y colaboradores de RustDesk.
+
+## Lista de cambios (mínimos, para facilitar las actualizaciones)
+
+| Archivo | Cambio |
+|---|---|
+| `src/datamek.rs` (nuevo) | Nombre `DATAMEK-Remoto`; servidor y clave pública fijos al compilar (`DATAMEK_SERVIDOR`, `DATAMEK_CLAVE`); oculta los ajustes de servidor, proxy y websocket. |
+| `src/lib.rs` | Declara el módulo `datamek` (1 línea). |
+| `src/common.rs` | Llama a `datamek::aplicar()` al inicio de `load_custom_client` y `read_custom_client` (2 líneas). |
+| `res/*`, `flutter/assets/icon.*`, `flutter/assets/logo*.png`, `flutter/windows/runner/resources/app_icon.ico` | Íconos y logo DATAMEK (generados con `datamek/generar-marca.mjs` desde `datamek/marca/`). |
+| `flutter/windows/runner/Runner.rc`, `libs/portable/Cargo.toml` | Datos del ejecutable: DATAMEK Remoto, con el aviso de copyright de RustDesk. |
+| `.github/workflows/datamek-windows.yml` (nuevo) | Compilación solo para Windows x64. |
+| `.github/workflows/` | Se quitaron los flujos de RustDesk que se disparan solos (push, PR, horario). |
+
+La clave **privada** del servidor nunca está en este repositorio.

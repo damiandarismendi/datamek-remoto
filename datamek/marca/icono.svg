@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Ícono DATAMEK Remoto: "D" blanca sobre azul marino DATAMEK, con la barra azul del logo -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#081830"/>
+  <g transform="translate(-9,-16)">
+    <path fill="#FFFFFF" fill-rule="evenodd"
+      d="M150,110 H250 A130,130 0 0 1 250,370 H150 Z M205,165 H250 A75,75 0 0 1 250,315 H205 Z"/>
+    <rect x="150" y="402" width="230" height="34" rx="17" fill="#0050F0"/>
+  </g>
+</svg>
