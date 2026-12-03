@@ -61,6 +61,17 @@ pub fn aplicar() {
         ] {
             incorporadas.insert(k.to_owned(), "Y".to_owned());
         }
+        // Sin API de la versión paga (puerto 21114): no registrar el equipo
+        // ni enviar datos ahí. El inventario lo hace el Agente DATAMEK.
+        incorporadas.insert("register-device".to_owned(), "N".to_owned());
+        drop(incorporadas);
+
+        // Sin cuentas ni libreta de direcciones en la nube (son de la versión
+        // paga): los equipos y permisos se manejan en Gestión IT.
+        config::HARD_SETTINGS
+            .write()
+            .unwrap()
+            .insert("disable-account".to_owned(), "Y".to_owned());
     });
 }
 

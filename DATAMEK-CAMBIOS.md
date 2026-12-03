@@ -12,11 +12,12 @@ DATAMEK y su servidor propio, preconfigurada para el soporte técnico de DATAMEK
 
 | Archivo | Cambio |
 |---|---|
-| `src/datamek.rs` (nuevo) | Nombre `DATAMEK-Remoto`; servidor y clave pública fijos al compilar (`DATAMEK_SERVIDOR`, `DATAMEK_CLAVE`); oculta los ajustes de servidor, proxy y websocket. |
+| `src/datamek.rs` (nuevo) | Nombre `DATAMEK-Remoto`; servidor y clave pública fijos al compilar (`DATAMEK_SERVIDOR`, `DATAMEK_CLAVE`); oculta los ajustes de servidor, proxy y websocket; **sin cuentas ni libreta en la nube** (`disable-account`) y **sin la API de la versión paga** (`register-device=N`, no hay llamadas al puerto 21114). |
 | `src/lib.rs` | Declara el módulo `datamek` (1 línea). |
 | `src/common.rs` | Llama a `datamek::aplicar()` al inicio de `load_custom_client` y `read_custom_client` (2 líneas). |
 | `res/*`, `flutter/assets/icon.*`, `flutter/assets/logo*.png`, `flutter/windows/runner/resources/app_icon.ico` | Íconos y logo DATAMEK (generados con `datamek/generar-marca.mjs` desde `datamek/marca/`). |
 | `flutter/windows/runner/Runner.rc`, `libs/portable/Cargo.toml` | Datos del ejecutable: DATAMEK Remoto, con el aviso de copyright de RustDesk. |
+| `flutter/lib/desktop/pages/desktop_setting_page.dart` | "Acerca de": título DATAMEK Remoto, enlace al código fuente (AGPL) y a datamek.com.ar; se mantiene el copyright de RustDesk. |
 | `.github/workflows/datamek-windows.yml` (nuevo) | Compilación solo para Windows x64. |
 | `.github/workflows/` | Se quitaron los flujos de RustDesk que se disparan solos (push, PR, horario). |
 
