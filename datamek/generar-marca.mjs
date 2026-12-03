@@ -36,3 +36,22 @@ for (const [o, d] of [["logo_fondo_claro", "logo_light"], ["logo_fondo_oscuro", 
   writeFileSync(`flutter/assets/${d}.png`, await sharp(`datamek/marca/${o}.png`).trim().resize({ height: 120 }).png().toBuffer());
 writeFileSync("flutter/assets/logo.png", readFileSync("flutter/assets/logo_light.png"));
 console.log("Marca DATAMEK generada");
+
+// ---- Android ----
+const res = "flutter/android/app/src/main/res";
+const dens = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
+const notif = readFileSync("datamek/marca/notificacion.svg");
+const circulo = (t) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${t}" height="${t}"><circle cx="${t / 2}" cy="${t / 2}" r="${t / 2}"/></svg>`);
+for (const [d, f] of Object.entries(dens)) {
+  const t = Math.round(48 * f), fg = Math.round(108 * f), n = Math.round(24 * f);
+  writeFileSync(`${res}/mipmap-${d}/ic_launcher.png`, await png(t));
+  writeFileSync(`${res}/mipmap-${d}/ic_launcher_round.png`,
+    await sharp(await png(t)).composite([{ input: circulo(t), blend: "dest-in" }]).png().toBuffer());
+  // Ícono adaptable: el dibujo ocupa el 66 % central (zona segura de Android).
+  const interior = Math.round(fg * 0.66);
+  writeFileSync(`${res}/mipmap-${d}/ic_launcher_foreground.png`,
+    await sharp({ create: { width: fg, height: fg, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite([{ input: await png(interior), gravity: "center" }]).png().toBuffer());
+  writeFileSync(`${res}/mipmap-${d}/ic_stat_logo.png`, await sharp(notif, { density: 384 }).resize(n, n).png().toBuffer());
+}
+console.log("Íconos de Android generados");

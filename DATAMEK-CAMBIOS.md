@@ -19,6 +19,8 @@ DATAMEK y su servidor propio, preconfigurada para el soporte técnico de DATAMEK
 | `flutter/windows/runner/Runner.rc`, `libs/portable/Cargo.toml` | Datos del ejecutable: DATAMEK Remoto, con el aviso de copyright de RustDesk. |
 | `flutter/lib/desktop/pages/desktop_setting_page.dart` | "Acerca de": título DATAMEK Remoto, enlace al código fuente (AGPL) y a datamek.com.ar; se mantiene el copyright de RustDesk. |
 | `.github/workflows/datamek-windows.yml` (nuevo) | Compilación solo para Windows x64. |
+| `.github/workflows/datamek-android.yml` (nuevo) | Compilación Android arm64 (firma DATAMEK si existen los secretos `ANDROID_FIRMA_*`; si no, firma de depuración). |
+| `flutter/android/app/build.gradle`, `AndroidManifest.xml`, `res/values/strings.xml`, `res/values/ic_launcher_background.xml`, `res/mipmap-*` | Android: identificador `ar.com.datamek.remoto` (convive con RustDesk oficial), nombre DATAMEK Remoto, íconos DATAMEK. |
 | `.github/workflows/` | Se quitaron los flujos de RustDesk que se disparan solos (push, PR, horario). |
 
 La clave **privada** del servidor nunca está en este repositorio.
