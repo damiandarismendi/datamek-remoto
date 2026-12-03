@@ -47,7 +47,7 @@ pub fn aplicar() {
             // Las actualizaciones automáticas de RustDesk se desactivan solas
             // al tener otro nombre (`is_custom_client`): las controla DATAMEK.
         } else {
-            log::error!(
+            hbb_common::log::error!(
                 "DATAMEK Remoto compilado SIN servidor/clave (DATAMEK_SERVIDOR / DATAMEK_CLAVE)"
             );
         }
