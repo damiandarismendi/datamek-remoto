@@ -22,6 +22,9 @@ pub const NOMBRE_APP: &str = "DATAMEK-Remoto";
 
 pub const SERVIDOR: Option<&str> = option_env!("DATAMEK_SERVIDOR");
 pub const CLAVE_PUBLICA: Option<&str> = option_env!("DATAMEK_CLAVE");
+/// "1" = versión **DATAMEK Ayuda** para clientes sin abono: solo asistencia
+/// atendida, sin botón "Instalar" (no queda nada instalado en la PC).
+pub const SOLO_AYUDA: Option<&str> = option_env!("DATAMEK_SOLO_AYUDA");
 
 static APLICADO: Once = Once::new();
 
@@ -76,6 +79,12 @@ pub fn aplicar() {
             .write()
             .unwrap()
             .insert("disable-account".to_owned(), "Y".to_owned());
+        if no_vacio(SOLO_AYUDA) == Some("1") {
+            config::HARD_SETTINGS
+                .write()
+                .unwrap()
+                .insert("disable-installation".to_owned(), "Y".to_owned());
+        }
     });
 }
 

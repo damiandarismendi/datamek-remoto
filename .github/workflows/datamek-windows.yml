@@ -10,6 +10,11 @@ name: DATAMEK Remoto – Windows
 
 on:
   workflow_dispatch:
+    inputs:
+      solo_ayuda:
+        description: "Versión DATAMEK Ayuda (solo asistencia, sin botón Instalar) para clientes sin abono"
+        type: boolean
+        default: false
   push:
     tags:
       - "datamek-*"
@@ -31,6 +36,7 @@ env:
   NOMBRE_EXE: "DATAMEK-Remoto"
   DATAMEK_SERVIDOR: ${{ vars.DATAMEK_SERVIDOR }}
   DATAMEK_CLAVE: ${{ vars.DATAMEK_CLAVE }}
+  DATAMEK_SOLO_AYUDA: ${{ inputs.solo_ayuda && '1' || '' }}
 
 jobs:
   verificar-variables:
@@ -259,7 +265,8 @@ jobs:
           python3 ./generate.py -f ../../rustdesk/ -o . -e "../../rustdesk/${NOMBRE_EXE}.exe"
           popd
           mkdir -p ./Salida
-          mv ./target/release/rustdesk-portable-packer.exe "./Salida/${NOMBRE_EXE}-${VERSION}-x64.exe"
+          if [ "$DATAMEK_SOLO_AYUDA" = "1" ]; then FINAL="DATAMEK-Ayuda-${VERSION}-x64.exe"; else FINAL="${NOMBRE_EXE}-${VERSION}-x64.exe"; fi
+          mv ./target/release/rustdesk-portable-packer.exe "./Salida/$FINAL"
           sha256sum ./Salida/*.exe | tee ./Salida/SHA256SUMS.txt
 
       - name: Upload DATAMEK Remoto
