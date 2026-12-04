@@ -64,6 +64,10 @@ pub fn aplicar() {
         // Sin API de la versión paga (puerto 21114): no registrar el equipo
         // ni enviar datos ahí. El inventario lo hace el Agente DATAMEK.
         incorporadas.insert("register-device".to_owned(), "N".to_owned());
+        // Un solo ícono en las PCs de clientes: el de la app DATAMEK Soporte.
+        // El motor no muestra el suyo junto al reloj (las conexiones entrantes
+        // igual abren su ventana, así el usuario siempre ve que hay alguien conectado).
+        incorporadas.insert("hide-tray".to_owned(), "Y".to_owned());
         drop(incorporadas);
 
         // Sin cuentas ni libreta de direcciones en la nube (son de la versión
