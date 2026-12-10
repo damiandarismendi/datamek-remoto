@@ -80,6 +80,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="rustdesk" />
+                <!-- DATAMEK: enlaces de Gestión IT (Conectar desde el celular) -->
+                <data android:scheme="datamek-remoto" />
             </intent-filter>
         </activity>
 
