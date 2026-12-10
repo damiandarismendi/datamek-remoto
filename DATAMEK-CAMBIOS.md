@@ -22,5 +22,6 @@ DATAMEK y su servidor propio, preconfigurada para el soporte técnico de DATAMEK
 | `.github/workflows/datamek-android.yml` (nuevo) | Compilación Android arm64 (firma DATAMEK si existen los secretos `ANDROID_FIRMA_*`; si no, firma de depuración). |
 | `flutter/android/app/build.gradle`, `AndroidManifest.xml`, `res/values/strings.xml`, `res/values/ic_launcher_background.xml`, `res/mipmap-*` | Android: identificador `ar.com.datamek.remoto` (convive con RustDesk oficial), nombre DATAMEK Remoto, íconos DATAMEK. |
 | `.github/workflows/` | Se quitaron los flujos de RustDesk que se disparan solos (push, PR, horario). |
+| `flutter/lib/common.dart` (DATAMEK Remoto **1.5.4**) | El enlace `datamek-remoto://connection/new/<id>?nombre=<texto>` guarda `nombre` como alias del equipo antes de conectar (función `datamekGuardarNombre`: sin saltos de línea, máx. 60 caracteres), así la pestaña muestra el cliente y el equipo. Versión 1.5.4 en `Cargo.toml`, `libs/portable/Cargo.toml`, `Cargo.lock`, `flutter/pubspec.yaml` y los flujos. |
 
 La clave **privada** del servidor nunca está en este repositorio.

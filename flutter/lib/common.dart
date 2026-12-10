@@ -2401,6 +2401,25 @@ bool handleUriLink({List<String>? cmdArgs, Uri? uri, String? uriString}) {
   return false;
 }
 
+/// DATAMEK: guarda `nombre` como alias del equipo `id` (sin saltos de línea, máx. 60 caracteres).
+void datamekGuardarNombre(String? id, String? nombre) {
+  if (id == null || nombre == null) return;
+  if (!RegExp(r'^[0-9A-Za-z_\-]{3,64}$').hasMatch(id)) return;
+  var limpio = nombre
+      .replaceAll(RegExp(r'[\r\n\t\x00-\x1F\x7F]'), ' ')
+      .replaceAll(RegExp(r' {2,}'), ' ')
+      .trim();
+  if (limpio.isEmpty) return;
+  if (limpio.runes.length > 60) {
+    limpio = String.fromCharCodes(limpio.runes.take(60)).trim();
+  }
+  try {
+    bind.mainSetPeerOptionSync(id: id, key: 'alias', value: limpio);
+  } catch (e) {
+    debugPrint("DATAMEK nombre: $e");
+  }
+}
+
 List<String>? urlLinkToCmdArgs(Uri uri) {
   String? command;
   String? id;
@@ -2490,6 +2509,10 @@ List<String>? urlLinkToCmdArgs(Uri uri) {
   if (requestApproval) {
     queryParameters.remove('password');
   }
+
+  // DATAMEK: `nombre` (p. ej. "Distribuidora Correa · SRVDC1") se guarda como alias del equipo
+  // antes de conectar, así la pestaña muestra a qué cliente/equipo se está conectado.
+  datamekGuardarNombre(id, queryParameters['nombre']);
 
   var key = queryParameters["key"];
   if (id != null) {
